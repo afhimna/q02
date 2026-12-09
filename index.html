@@ -291,6 +291,16 @@ body{
 let TIME_LIMIT = 20000;
 let INFO = {tema:"-",kitab:"-",fashl:"-",linkPenjelasan:"#",linkHome:"#"};
 
+/* ===== HITUNG MUNDUR (sesuaikan dengan hitunmulai.mp3) =====
+   "at" = detik ke berapa di dalam file suara tiap angka terdengar. */
+const COUNT_CUES=[
+  {at:0.0,text:"3"},
+  {at:1.0,text:"2"},
+  {at:2.0,text:"1"},
+  {at:3.0,text:"Mulai"}
+];
+const COUNT_END=3.8; /* detik: overlay ditutup & soal pertama muncul */
+
 /* ===== TEMA ===== */
 function setTheme(t){
   document.documentElement.setAttribute("data-theme",t);
@@ -638,6 +648,7 @@ function showReview(){
   overlay.scrollTo({top:0});
 }
 
+/* ===== HITUNG MUNDUR: mengikuti posisi suara hitunmulai.mp3 ===== */
 function startCountdown(onFinish){
   const overlay=document.createElement("div");
   overlay.id="countdownOverlay";
@@ -646,27 +657,42 @@ function startCountdown(onFinish){
   overlay.appendChild(num);
   document.body.appendChild(overlay);
 
-  let count=3;
+  let step=-1,finished=false,audioOk=false;
+  const t0=performance.now();
+
   countSound.currentTime=0;
-  countSound.play().catch(()=>{});
+  const p=countSound.play();
+  if(p&&p.then)p.then(()=>{audioOk=true}).catch(()=>{});
 
   requestAnimationFrame(()=>overlay.classList.add("show"));
 
-  const run=()=>{
-    num.textContent=count>0?count:"Mulai";
+  /* pakai waktu suara; kalau suara gagal diputar, pakai jam biasa */
+  function now(){
+    return (audioOk&&!countSound.paused)?countSound.currentTime:(performance.now()-t0)/1000;
+  }
+  function showNum(text){
+    num.textContent=text;
     num.style.animation="none";
     num.offsetHeight;
     num.style.animation="countPop 1s ease forwards";
+  }
+  function finish(){
+    if(finished)return;
+    finished=true;
+    overlay.classList.remove("show");
+    setTimeout(()=>{overlay.remove();countSound.pause();onFinish()},300);
+  }
 
-    if(count<0){
-      overlay.classList.remove("show");
-      setTimeout(()=>{overlay.remove();countSound.pause();onFinish()},300);
-      return;
+  (function tick(){
+    if(finished)return;
+    const t=now();
+    while(step+1<COUNT_CUES.length&&t>=COUNT_CUES[step+1].at){
+      step++;
+      showNum(COUNT_CUES[step].text);
     }
-    count--;
-    setTimeout(run,1000);
-  };
-  run();
+    if(t>=COUNT_END)return finish();
+    requestAnimationFrame(tick);
+  })();
 }
 
 function getFinalMessage(percent){
@@ -730,7 +756,7 @@ function showGlobalSummary(){
 document.addEventListener("click",function(e){
   if(e.target.id==="retryBtn")location.reload();
   if(e.target.id==="explainBtn")window.open(INFO.linkPenjelasan,"_blank");
-  if(e.target.id==="HomeBtn")window.open(INFO.linkHome,"_blank");
+  if(e.target.id==="HomeBtn")location.href=INFO.linkHome; /* buka di tab yang sama */
   if(e.target.id==="shareBtn")doShare(e.target);
 });
 
