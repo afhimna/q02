@@ -24,14 +24,14 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   --ic-text:#eceef1;--ic-sub:#c3c8d0;--ic-b:#ffffff;--ic-glow:rgba(0,0,0,.35);
 }
 [data-theme="light"]{
-  --bg1:#FFF6D6;--bg2:#FFE599;--card:rgba(255,250,235,.96);--panel:#FFFBEB;--border:#E3C466;--border2:#F0D98A;
-  --text:#3a2f0b;--muted:#8a7430;--hover:#FFEDB3;--overlay:rgba(255,244,205,.99);--shadow:rgba(150,110,0,.2);
-  --accent:#C79100;--accent2:#A67C00;--wrongbg:#fee2e2;--orb1:rgba(255,214,102,.5);--orb2:rgba(255,229,153,.6);--title:#3a2f0b;
-  --g-bg:#FFD966;--g-text:#3a2f0b;--g-hover:#FFCB3D;
-  --act-bg:linear-gradient(135deg,#FFE599,#F5C842);--act-text:#3a2f0b;--act-sh:rgba(180,130,0,.3);--act-sh-h:rgba(180,130,0,.45);
-  --nav-bg:linear-gradient(135deg,#FFE599,#F5C842);--nav-text:#3a2f0b;
-  --ic-bg:linear-gradient(145deg,#FFF0BF,#FFE599 60%,#F7D56A);--ic-border:rgba(166,124,0,.55);--ic-in:rgba(166,124,0,.3);
-  --ic-text:#3a2f0b;--ic-sub:#7a5f00;--ic-b:#2e2406;--ic-glow:rgba(166,124,0,.25);
+  --bg1:#FFE08A;--bg2:#F2C23A;--card:rgba(255,226,140,.97);--panel:#FFD966;--border:#B8870F;--border2:#D9A621;
+  --text:#2e2406;--muted:#6b5110;--hover:#FFCF4A;--overlay:rgba(250,212,100,.99);--shadow:rgba(120,85,0,.3);
+  --accent:#8C6400;--accent2:#6E4E00;--wrongbg:#f8c9c0;--orb1:rgba(255,200,60,.45);--orb2:rgba(240,180,30,.4);--title:#2e2406;
+  --g-bg:#E8AE1C;--g-text:#2e2406;--g-hover:#D99E0C;
+  --act-bg:linear-gradient(135deg,#F5C842,#E0A410);--act-text:#2e2406;--act-sh:rgba(120,85,0,.35);--act-sh-h:rgba(120,85,0,.5);
+  --nav-bg:linear-gradient(135deg,#F5C842,#E0A410);--nav-text:#2e2406;
+  --ic-bg:linear-gradient(145deg,#FFD966,#F5C842 60%,#E3AA1A);--ic-border:rgba(110,78,0,.6);--ic-in:rgba(110,78,0,.35);
+  --ic-text:#2e2406;--ic-sub:#5c4300;--ic-b:#241b03;--ic-glow:rgba(120,85,0,.3);
 }
 body{
   margin:0;min-height:100vh;min-height:100dvh;
@@ -304,7 +304,7 @@ const COUNT_END=3.8; /* detik: overlay ditutup & soal pertama muncul */
 /* ===== TEMA ===== */
 function setTheme(t){
   document.documentElement.setAttribute("data-theme",t);
-  const mt=document.querySelector('meta[name="theme-color"]');if(mt)mt.content=t==="light"?"#FFE599":"#2e3135";
+  const mt=document.querySelector('meta[name="theme-color"]');if(mt)mt.content=t==="light"?"#F2C23A":"#2e3135";
   try{localStorage.setItem("afhimna-theme",t)}catch(e){}
   document.querySelectorAll("[data-theme-btn]").forEach(b=>b.classList.toggle("active",b.dataset.themeBtn===t));
 }
