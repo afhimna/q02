@@ -22,6 +22,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   --nav-bg:linear-gradient(135deg,#9aa0a9,#d5d9df);--nav-text:#15161a;
   --ic-bg:linear-gradient(145deg,#4a4e55,#35383d 65%,#2a2c30);--ic-border:rgba(207,212,220,.6);--ic-in:rgba(207,212,220,.3);
   --ic-text:#eceef1;--ic-sub:#c3c8d0;--ic-b:#ffffff;--ic-glow:rgba(0,0,0,.35);
+  --ok:#22c55e;--bad:#ef4444;--warn:#eab308;
 }
 [data-theme="light"]{
   --bg1:#FFE08A;--bg2:#F2C23A;--card:rgba(255,226,140,.97);--panel:#FFD966;--border:#B8870F;--border2:#D9A621;
@@ -32,6 +33,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   --nav-bg:linear-gradient(135deg,#F5C842,#E0A410);--nav-text:#2e2406;
   --ic-bg:linear-gradient(145deg,#FFD966,#F5C842 60%,#E3AA1A);--ic-border:rgba(110,78,0,.6);--ic-in:rgba(110,78,0,.35);
   --ic-text:#2e2406;--ic-sub:#5c4300;--ic-b:#241b03;--ic-glow:rgba(120,85,0,.3);
+  --ok:#13703a;--bad:#b3261e;--warn:#7a4f00;
 }
 body{
   margin:0;min-height:100vh;min-height:100dvh;
@@ -74,8 +76,13 @@ body{
   color:var(--text);font-size:1.2rem;cursor:pointer;transition:background-color .2s,border-color .2s,transform .2s;font-family:"Amiri",serif;
 }
 .answer-buttons button:hover:not(:disabled){background:var(--hover);transform:translateX(6px);border-color:var(--accent)}
-.answer-buttons button.correct{border-color:#22c55e;color:#22c55e;box-shadow:0 0 10px rgba(34,197,94,.4)}
-.answer-buttons button.wrong{background:var(--wrongbg);border-color:#ef4444;color:#ef4444}
+.answer-buttons button.correct{border-color:var(--ok);color:var(--ok);box-shadow:0 0 10px rgba(34,197,94,.4)}
+.answer-buttons button.wrong{background:var(--wrongbg);border-color:var(--bad);color:var(--bad)}
+.answer-buttons button:disabled{opacity:1}
+.answer-buttons button:disabled:not(.correct):not(.wrong){opacity:.55}
+/* mode cerah: benar/salah diberi latar penuh agar jelas di atas kuning */
+[data-theme="light"] .answer-buttons button.correct{background:var(--ok);border-color:#0b4a25;color:#fff;box-shadow:0 0 0 2px #0b4a25}
+[data-theme="light"] .answer-buttons button.wrong{background:var(--bad);border-color:#7a1a14;color:#fff}
 
 .ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.35);transform:scale(0);animation:ripple .5s ease-out;pointer-events:none}
 @keyframes ripple{to{transform:scale(4);opacity:0}}
@@ -86,8 +93,8 @@ body{
 
 #result{margin-top:18px;padding:15px;border-radius:16px;border:1px solid var(--border);opacity:0;transition:opacity .3s ease;scroll-margin-top:70px}
 #result.show{opacity:1}
-.correct-text{color:#22c55e;font-weight:bold}
-.wrong-text{color:#ef4444;font-weight:bold}
+.correct-text{color:var(--ok);font-weight:bold}
+.wrong-text{color:var(--bad);font-weight:bold}
 .explain{margin-top:10px;font-family:"Amiri",serif;background:var(--panel);padding:12px;border-radius:12px;border-left:4px solid var(--accent);line-height:1.7;text-align:justify}
 
 #nextBtn{
@@ -182,8 +189,8 @@ body{
 .stat{padding:12px 8px;border-radius:14px;background:var(--hover);border:1px solid var(--border2);display:flex;flex-direction:column;gap:4px}
 .stat b{font-size:1.45rem;line-height:1.1}
 .stat span{font-size:.8rem;color:var(--muted)}
-.s-ok b{color:#22c55e}
-.s-bad b{color:#ef4444}
+.s-ok b{color:var(--ok)}
+.s-bad b{color:var(--bad)}
 
 .review-tabs{position:sticky;top:0;z-index:3;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:10px 0 12px;margin-bottom:8px;background:var(--overlay)}
 .rtab{padding:8px 14px;border-radius:999px;border:1px solid var(--border);background:var(--panel);color:var(--text);font-size:.9rem;font-family:inherit;cursor:pointer}
@@ -605,7 +612,7 @@ function showReview(){
   `;
 
   reviewLog.forEach((r,i)=>{
-    const color=r.status==="benar"?"#22c55e":r.status==="timeout"?"#eab308":"#ef4444";
+    const color=r.status==="benar"?"var(--ok)":r.status==="timeout"?"var(--warn)":"var(--bad)";
     html+=`
       <div class="review-item" data-status="${r.status}" style="background:var(--panel);border:1px solid var(--border);border-left:6px solid ${color};border-radius:16px;padding:16px;margin-bottom:16px">
         <div style="font-weight:bold;margin-bottom:8px">${i+1}. ${r.soal}</div>
