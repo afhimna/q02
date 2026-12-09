@@ -113,7 +113,8 @@ body{
 #startScreen{text-align:center}
 #startScreen h2{margin:.3em 0}
 .glow-title{
-  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  background:linear-gradient(90deg,var(--accent) 0%,var(--accent2) 40%,#fff 50%,var(--accent2) 60%,var(--accent2) 100%);
+  background-size:250% 100%;background-position:0 0;
   -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
   font-size:2rem;
 }
@@ -196,6 +197,44 @@ body{
 .rtab{padding:8px 14px;border-radius:999px;border:1px solid var(--border);background:var(--panel);color:var(--text);font-size:.9rem;font-family:inherit;cursor:pointer}
 .rtab.active{background:var(--act-bg);color:var(--act-text);border-color:transparent}
 #closeReview{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom));width:100%;padding:14px;border:none;border-radius:16px;background:var(--nav-bg);color:var(--nav-text);font-size:1rem;font-weight:600;cursor:pointer}
+
+/* ===== ANIMASI MASUK HALAMAN AWAL ===== */
+.orb{animation:orbIn 1.4s ease-out backwards}
+.quiz-box{animation:boxIn .7s cubic-bezier(.22,.61,.36,1) backwards}
+#startScreen h2:first-child{animation:dropIn .6s .25s cubic-bezier(.22,.61,.36,1) backwards}
+#startScreen .glow-title{animation:titleIn .8s .4s cubic-bezier(.22,.61,.36,1) backwards,shine 1.6s 1.9s ease-in-out backwards}
+.icard{animation:cardIn .75s var(--d) cubic-bezier(.2,.8,.25,1.15) backwards}
+.icard:nth-child(1){--d:.7s}
+.icard:nth-child(2){--d:.82s}
+.icard:nth-child(3){--d:.94s}
+.icard:nth-child(4){--d:1.06s}
+.icard:nth-child(5){--d:1.18s}
+.icard::after{
+  content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;pointer-events:none;
+  background:linear-gradient(105deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-15deg);
+  animation:sweep 1s calc(var(--d) + .55s) ease-in-out backwards;
+}
+.info-grid.loaded .icard b{animation:valIn .55s calc(var(--d) * .4) cubic-bezier(.2,.8,.25,1.3) backwards}
+.info-rule{animation:fadeUp .5s 1.5s ease backwards}
+#startScreen h2:last-of-type{animation:fadeUp .5s 1.65s ease backwards}
+#startBtn{animation:btnIn .6s 1.8s cubic-bezier(.2,.8,.25,1.3) backwards}
+#startBtn:not(:disabled){animation:btnIn .6s 1.8s cubic-bezier(.2,.8,.25,1.3) backwards,pulseGlow 2.2s 2.6s ease-out infinite}
+
+@keyframes orbIn{from{opacity:0;transform:scale(.6)}}
+@keyframes boxIn{from{opacity:0;transform:translateY(24px) scale(.97)}}
+@keyframes dropIn{from{opacity:0;transform:translateY(-18px)}}
+@keyframes titleIn{from{opacity:0;letter-spacing:.35em;transform:scale(.9)}}
+@keyframes shine{from{background-position:100% 0}to{background-position:0 0}}
+@keyframes cardIn{
+  0%{opacity:0;transform:perspective(700px) translateY(34px) rotateX(-65deg) scale(.88)}
+  70%{opacity:1}
+  100%{opacity:1;transform:perspective(700px) translateY(0) rotateX(0) scale(1)}
+}
+@keyframes sweep{from{left:-60%}to{left:130%}}
+@keyframes valIn{0%{opacity:0;transform:scale(.5)}60%{opacity:1;transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}}
+@keyframes btnIn{0%{opacity:0;transform:scale(.6)}70%{opacity:1;transform:scale(1.06)}100%{transform:scale(1)}}
+@keyframes pulseGlow{0%{box-shadow:0 0 0 0 var(--act-sh-h)}70%,100%{box-shadow:0 0 0 14px transparent}}
 
 @media(hover:none){.answer-buttons button:hover:not(:disabled){transform:none}}
 @media(max-width:560px){
@@ -396,6 +435,7 @@ Promise.all([
   document.getElementById("infoWaktu").innerHTML=(TIME_LIMIT/1000)+"<small>detik</small>";
   data=d;
   document.getElementById("infoJumlah").textContent=d.length;
+  document.querySelector(".info-grid").classList.add("loaded");
   startBtn.disabled=false;
 }).catch(err=>{
   console.error(err);
