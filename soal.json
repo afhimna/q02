@@ -1,0 +1,102 @@
+[
+  {
+    "question": "Pada contoh \"\"جَاءَ زَيْدٌ\"\", lafadz \"\"جَاءَ\"\" termasuk kalimat apa?",
+    "option_A": "isim",
+    "option_B": "Fi’il",
+    "option_C": "huruf",
+    "option_D": "kholifah",
+    "option_E": "Isim fi'il",
+    "answer_index": "1",
+    "explanation": "Karena جَاءَ adalah kalimat yang menunjukan makna disertai zaman."
+  },
+  {
+    "question": "Lafadz \"\"جَاءَ\"\" termasuk kategori fi'il apa?",
+    "option_A": "مَاضِي",
+    "option_B": "مُضَارِعٌ",
+    "option_C": "أَمْرٌ",
+    "option_D": "نَهْيٌ",
+    "option_E": "مَفْعُولٌ",
+    "answer_index": "0",
+    "explanation": "Termasuk فِعْل مَاضِي karena menunjukan zaman مَاضِي (lampau)."
+  },
+  {
+    "question": "Lafadz \"\"جَاءَ\"\" adalah fi'il apa?",
+    "option_A": "رُبَاعِيّ",
+    "option_B": "خُمَاسِيٌّ",
+    "option_C": "ثُلَاثِيٌّ",
+    "option_D": "سُدَاسِيٌّ",
+    "option_E": "ثُنَائِيٌّ",
+    "answer_index": "2",
+    "explanation": "Karena huruf aslinya tiga, yaitu ج، ي، ء."
+  },
+  {
+    "question": "Lafadz \"\"جَاءَ\"\" termasuk bina' apa?",
+    "option_A": "صَحِيح",
+    "option_B": "نَاقِصٌ وَاوِيٌّ",
+    "option_C": "لَفِيفٌ مَقْرُونٌ",
+    "option_D": "أَجْوَف يَائِيٌّ، مَهْمُوزُ اللَّامِ",
+    "option_E": "مُضَاعَفٌ",
+    "answer_index": "3",
+    "explanation": "Memiliki 2 bina', yaitu bina' أَجْوَف يَائِي dan مَهْمُوْز لَام, karena ain fi'il asalnya ياء dan lam fi'il berupa hamzah."
+  },
+  {
+    "question": "Apa hukum lafadz \"\"جَاءَ\"\"?",
+    "option_A": "مُتَعَدٍّ",
+    "option_B": "لَازِمٌ",
+    "option_C": "وَاسِطَةٌ",
+    "option_D": "جَامِدٌ",
+    "option_E": "مُنْكَرٌ",
+    "answer_index": "0",
+    "explanation": "Karena bisa menasobkan maf'ul bih, contoh: ۞ وَلَقَدْ جَآءَكُم مُّوسَىٰ بِٱلْبَيِّنَٰتِ."
+  },
+  {
+    "question": "Apa status lafadz \"\"زَيْدٌ\"\" dalam contoh yang sudah disebutkan?",
+    "option_A": "مُضَافٌ إِلَيْهِ",
+    "option_B": "مَفْعُولٌ بِهِ",
+    "option_C": "مُبْتَدَأٌ",
+    "option_D": "فَاعِلٌ",
+    "option_E": "حَالٌ",
+    "answer_index": "3",
+    "explanation": "Menjadi فَاعِل dari جَاءَ, karena زَيْدٌ adalah pelaku perkerjaan dari جَاءَ."
+  },
+  {
+    "question": "Apakah boleh lafadz \"\"زَيْدٌ\"\" menjadi نَائِبُ الْفَاعِلِ?",
+    "option_A": "tidak bisa",
+    "option_B": "bisa",
+    "option_C": "kondisional",
+    "option_D": "semua jawaban salah",
+    "option_E": "semua jawaban benar",
+    "answer_index": "0",
+    "explanation": "Tidak boleh, karena نائب الفاعل dirofa'kan oleh fi'il مبني مجهول, sedangkan جَاءَ adalah fi'il مبني معلوم."
+  },
+  {
+    "question": "Siapa yang mengamili lafadz \"\"زَيْدٌ\"\"?",
+    "option_A": "عَامِلٌ مَعْنَوِيٌّ ابْتِدَاءٌ",
+    "option_B": "عَامِلٌ مَعْنَوِيٌّ تَجَرُّدٌ",
+    "option_C": "جَاءَ",
+    "option_D": "فَاعِلِيَّةٌ",
+    "option_E": "لَا عَامِلَ لَهُ",
+    "answer_index": "2",
+    "explanation": "  lafadz جَاءَ, karena فَاعِل di'amili oleh فِعْل atau شِبْه فِعْل."
+  },
+  {
+    "question": "lafadz \"\"زَيْدٌ\"\" termasuk kategori apa?",
+    "option_A": "الْمُتَوَغِّلُ فِي الإِبْهَامِ",
+    "option_B": "مَعْرِفَةٌ",
+    "option_C": "نَكِرَةٌ",
+    "option_D": "أَعْرَفُ الْمَعَارِفِ",
+    "option_E": "أَنْكَرُ النَّكِرَاتِ",
+    "answer_index": "1",
+    "explanation": "Termasuk مَعْرِفَة, karena زَيْدٌ adalah عَلَم (nama)."
+  },
+  {
+    "question": "lafadz قَامَ termasuk kategori fi'il apa?",
+    "option_A": "مُعْرَب",
+    "option_B": "مَبْنِيٌّ",
+    "option_C": "لَا وَلَا",
+    "option_D": "جَامِدٌ",
+    "option_E": "مُنْصَرِفٌ",
+    "answer_index": "1",
+    "explanation": "Karena فِعْل مَاضِي hukumnya mabni fathah."
+   }
+]
