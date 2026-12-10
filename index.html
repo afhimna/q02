@@ -119,10 +119,19 @@ body{
   font-size:2rem;
 }
 
-/* ===== Pemilih tema (selalu tampil) ===== */
-.theme-switch{position:fixed;top:calc(10px + env(safe-area-inset-top));right:12px;z-index:10001;display:flex;width:max-content;margin:0;gap:4px;padding:3px;border:1px solid var(--border);border-radius:999px;background:var(--panel);box-shadow:0 0 10px var(--shadow)}
-.theme-switch button{width:32px;height:32px;padding:0;border:none;border-radius:50%;background:transparent;opacity:.55;cursor:pointer;font-size:1.05rem;line-height:1}
-.theme-switch button.active{opacity:1;background:linear-gradient(135deg,var(--accent),var(--accent2))}
+/* ===== Tombol tema (satu tombol) ===== */
+.theme-toggle{
+  position:fixed;top:calc(10px + env(safe-area-inset-top));right:12px;z-index:10001;
+  width:46px;height:46px;padding:0;border-radius:50%;border:1.5px solid var(--border);
+  background:var(--panel);display:grid;place-items:center;cursor:pointer;overflow:hidden;
+  box-shadow:0 2px 12px var(--shadow);transition:transform .15s ease,border-color .3s;
+}
+.theme-toggle:active{transform:scale(.9)}
+.theme-toggle svg{grid-area:1/1;width:24px;height:24px;transition:transform .55s cubic-bezier(.4,1.5,.5,1),opacity .3s ease}
+.ic-moon{fill:#E8B931}
+.ic-sun{fill:#9A5B00;stroke:#9A5B00}
+[data-theme="dark"] .ic-sun{opacity:0;transform:rotate(-120deg) scale(.3)}
+[data-theme="light"] .ic-moon{opacity:0;transform:rotate(120deg) scale(.3)}
 
 /* ===== Kartu info ===== */
 .info-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin:20px 0}
@@ -251,10 +260,24 @@ body{
 .rv-q{font-weight:bold;margin-bottom:8px}
 .rv-status{display:inline-block;margin:8px 0 2px;padding:3px 12px;border-radius:999px;font-size:.78rem;font-weight:bold;letter-spacing:.04em;background:var(--st);color:var(--panel)}
 .rv-exp{margin-top:10px;padding:12px;background:var(--hover);border-left:4px solid var(--accent);border-radius:10px;text-align:justify;font-family:"Amiri",serif;line-height:1.7}
+/* header ulasan: menempel di atas, latar solid, menutupi kartu yang lewat */
+.rv-head{
+  position:sticky;top:0;z-index:3;margin:0 -14px 12px;
+  padding:calc(10px + env(safe-area-inset-top)) 14px 10px;
+  background:var(--overlay);border-bottom:1px solid var(--border2);box-shadow:0 8px 16px -12px var(--shadow);
+}
+.rv-head .rv-title{margin:0 56px 8px;line-height:46px;font-size:1.3rem}
+.rv-head .review-tabs{
+  position:static;margin:0;padding:2px 0;background:none;
+  flex-wrap:nowrap;overflow-x:auto;justify-content:safe center;scrollbar-width:none;
+}
+.rv-head .review-tabs::-webkit-scrollbar{display:none}
+.rv-head .rtab{flex:0 0 auto;white-space:nowrap;font-size:.86rem;padding:7px 13px}
 #autoPill{
+  white-space:nowrap;
   position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));z-index:4;max-width:calc(100% - 28px);
   padding:8px 16px;border-radius:999px;border:1px solid var(--border);background:var(--panel);color:var(--text);
-  font-family:inherit;font-size:.82rem;text-align:center;box-shadow:0 4px 14px var(--shadow);cursor:pointer;
+  font-family:inherit;font-size:.8rem;text-align:center;box-shadow:0 4px 14px var(--shadow);cursor:pointer;
   opacity:0;transform:translate(-50%,16px);pointer-events:none;transition:opacity .35s ease,transform .35s ease;
 }
 #autoPill.show{opacity:.96;transform:translate(-50%,0);pointer-events:auto}
@@ -293,6 +316,38 @@ body{
 .final-actions .fa-row button{background:transparent;border:1px solid var(--border);color:var(--text);box-shadow:none;font-size:.92rem;padding:12px 8px}
 .final-actions .fa-link{background:none;box-shadow:none;color:var(--muted);font-weight:500;padding:8px;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:380px){.stat b{font-size:1.2rem}.stat span{font-size:.68rem}}
+
+/* --- gaya bingkai klasik (mengikuti contoh) --- */
+#finalBox{padding:34px 24px 24px;border-radius:20px}
+#finalBox::before{inset:9px;border-color:var(--accent);opacity:.55;border-radius:3px}
+.fb-corners i{position:absolute;width:22px;height:22px;z-index:1;pointer-events:none;background:var(--panel);border:1px solid var(--accent);opacity:.8}
+.fb-corners i:nth-child(1){top:9px;left:9px;border-top:none;border-left:none;border-radius:0 0 22px 0}
+.fb-corners i:nth-child(2){top:9px;right:9px;border-top:none;border-right:none;border-radius:0 0 0 22px}
+.fb-corners i:nth-child(3){bottom:9px;left:9px;border-bottom:none;border-left:none;border-radius:0 22px 0 0}
+.fb-corners i:nth-child(4){bottom:9px;right:9px;border-bottom:none;border-right:none;border-radius:22px 0 0 0}
+#finalBox h3{text-transform:uppercase;font-size:2rem;font-weight:600;letter-spacing:.05em;line-height:1.15}
+.fb-orn span{width:70px}
+.ring-wrap{width:190px;height:190px}
+.ring-bg{stroke-width:9;stroke:var(--border2)}
+.ring-fg{stroke-width:9}
+.ring-in{fill:none;stroke:var(--border);stroke-width:.8;opacity:.8}
+#finalScore{color:var(--ringc,var(--accent))}
+.fb-grade{margin:6px 0 0}
+.fb-divider{height:1px;margin:14px 0 4px;background:linear-gradient(90deg,transparent,var(--border),transparent)}
+.final-stats{border:none;padding:10px 0 14px}
+.stat{gap:2px}
+.st-ic{font-style:normal;font-size:1rem;line-height:1;height:18px;display:flex;align-items:center;justify-content:center;color:var(--accent)}
+.st-ic svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.s-ok .st-ic{color:var(--ok)}
+.s-bad .st-ic{color:var(--bad)}
+.stat b span{font-size:inherit;color:inherit}
+.final-message{
+  margin-top:4px;padding:16px 18px;border:1px solid var(--border2);border-radius:14px;
+  background:var(--hover);font-family:"Playfair Display",serif;font-style:italic;font-size:1rem;line-height:1.6;
+}
+.final-actions .fa-primary{border-radius:999px}
+.final-actions .fa-row button{border-radius:999px;border-color:var(--accent);line-height:1.25}
+.final-actions .fa-link::after{content:" →"}
 
 /* urutan kemunculan */
 #finalBox.show .fb-head{animation:dropIn .6s cubic-bezier(.22,.61,.36,1) backwards}
@@ -336,10 +391,10 @@ body{
 <body>
 <div class="orb o1"></div><div class="orb o2"></div>
 
-<div class="theme-switch">
-  <button id="themeDark" data-theme-btn="dark" title="Tema gelap" aria-label="Tema gelap">🌙</button>
-  <button id="themeLight" data-theme-btn="light" title="Tema cerah" aria-label="Tema cerah">☀️</button>
-</div>
+<button id="themeToggle" class="theme-toggle" data-theme-btn="toggle" title="Ganti tema" aria-label="Ganti tema terang/gelap">
+  <svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+  <svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.3"/><g stroke-width="2" stroke-linecap="round" fill="none"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg>
+</button>
 
 <div class="quiz-box">
 
@@ -380,6 +435,7 @@ body{
 </div>
 
 <div id="finalBox" class="hidden">
+  <div class="fb-corners"><i></i><i></i><i></i><i></i></div>
   <div class="fb-head">
     <span class="fb-kicker">Kuis AFHIMNA</span>
     <h3>Hasil Akhir</h3>
@@ -389,17 +445,19 @@ body{
   <div class="ring-wrap">
     <svg class="ring" viewBox="0 0 120 120">
       <circle class="ring-bg" cx="60" cy="60" r="52"/>
+      <circle class="ring-in" cx="60" cy="60" r="44"/>
       <circle class="ring-fg" id="ringFg" cx="60" cy="60" r="52" transform="rotate(-90 60 60)"/>
     </svg>
     <div class="ring-center"><b id="finalScore">0</b><small>dari 100</small></div>
   </div>
   <div id="finalGrade" class="fb-grade"></div>
+  <div class="fb-divider"></div>
 
   <div class="final-stats">
-    <div class="stat s-ok"><b id="finalCorrect">0</b><span>Benar</span></div>
-    <div class="stat s-bad"><b id="finalWrong">0</b><span>Salah</span></div>
-    <div class="stat"><b><span id="finalPercent">0</span>%</b><span>Persentase</span></div>
-    <div class="stat"><b id="finalTime">0:00</b><span>Durasi</span></div>
+    <div class="stat s-ok"><i class="st-ic">✓</i><b id="finalCorrect">0</b><span>Benar</span></div>
+    <div class="stat s-bad"><i class="st-ic">✕</i><b id="finalWrong">0</b><span>Salah</span></div>
+    <div class="stat"><i class="st-ic">%</i><b><span id="finalPercent">0</span>%</b><span>Persentase</span></div>
+    <div class="stat"><i class="st-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><b id="finalTime">0:00</b><span>Durasi</span></div>
   </div>
 
   <div id="finalMessage" class="final-message"></div>
@@ -439,12 +497,13 @@ function setTheme(t){
   document.documentElement.setAttribute("data-theme",t);
   const mt=document.querySelector('meta[name="theme-color"]');if(mt)mt.content=t==="light"?"#F2C23A":"#2e3135";
   try{localStorage.setItem("afhimna-theme",t)}catch(e){}
-  document.querySelectorAll("[data-theme-btn]").forEach(b=>b.classList.toggle("active",b.dataset.themeBtn===t));
 }
 let savedTheme="dark";
 try{savedTheme=localStorage.getItem("afhimna-theme")||"dark"}catch(e){}
 setTheme(savedTheme==="light"?"light":"dark");
-document.querySelectorAll("[data-theme-btn]").forEach(b=>b.addEventListener("click",()=>setTheme(b.dataset.themeBtn)));
+document.getElementById("themeToggle").addEventListener("click",()=>{
+  setTheme(document.documentElement.getAttribute("data-theme")==="light"?"dark":"light");
+});
 
 /* ===== EFEK ===== */
 document.addEventListener("click",e=>{
@@ -722,19 +781,21 @@ function focusResult(){result.scrollIntoView({behavior:"smooth",block:"start"})}
 function showReview(){
   const overlay=document.createElement("div");
   overlay.id="reviewOverlay";
-  overlay.style.cssText=`position:fixed;left:0;right:0;bottom:0;top:calc(52px + env(safe-area-inset-top));background:var(--overlay);overflow-y:auto;z-index:9999;padding:14px 14px calc(24px + env(safe-area-inset-bottom));color:var(--text);`;
+  overlay.style.cssText=`position:fixed;inset:0;background:var(--overlay);overflow-y:auto;z-index:9999;padding:0 14px calc(24px + env(safe-area-inset-bottom));color:var(--text);`;
 
   const n={benar:0,salah:0,timeout:0};
   reviewLog.forEach(r=>n[r.status]++);
   const label={benar:"BENAR",salah:"SALAH",timeout:"WAKTU HABIS"};
 
   let html=`<div class="rv-wrap">
+    <div class="rv-head">
     <h2 class="rv-title">Ulasan Jawaban</h2>
     <div class="review-tabs">
       <button class="rtab active" data-filter="all">Semua (${reviewLog.length})</button>
       <button class="rtab" data-filter="benar">Benar (${n.benar})</button>
       <button class="rtab" data-filter="salah">Salah (${n.salah})</button>
       <button class="rtab" data-filter="timeout">Waktu habis (${n.timeout})</button>
+    </div>
     </div>
     <div id="reviewEmpty" class="hidden">Tidak ada soal pada kategori ini.</div>`;
   reviewLog.forEach((r,i)=>{
@@ -785,9 +846,9 @@ function showReview(){
   function setPill(){
     if(mode==="paused"){
       const sec=Math.max(0,Math.ceil((resumeAt-Date.now())/1000));
-      pill.textContent=`⏸ Dijeda · lanjut otomatis dalam ${sec} dtk · ketuk untuk lanjut`;
+      pill.textContent=`⏸ Lanjut otomatis ${sec} dtk · ketuk untuk lanjut`;
     }else{
-      pill.textContent="⏬ Gulir otomatis · sentuh layar untuk berhenti";
+      pill.textContent="⏬ Gulir otomatis · sentuh untuk berhenti";
     }
   }
   function loop(t){
