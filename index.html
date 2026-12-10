@@ -236,6 +236,52 @@ body{
 @keyframes btnIn{0%{opacity:0;transform:scale(.6)}70%{opacity:1;transform:scale(1.06)}100%{transform:scale(1)}}
 @keyframes pulseGlow{0%{box-shadow:0 0 0 0 var(--act-sh-h)}70%,100%{box-shadow:0 0 0 14px transparent}}
 
+/* ===== ULASAN JAWABAN ===== */
+.rv-wrap{max-width:720px;margin:auto}
+.rv-title{text-align:center;margin:4px 0 12px;animation:dropIn .5s .1s cubic-bezier(.22,.61,.36,1) backwards}
+#reviewOverlay .review-tabs{animation:fadeUp .5s .25s ease backwards}
+#reviewEmpty{text-align:center;color:var(--muted);padding:24px}
+.review-item{
+  background:var(--panel);border:1px solid var(--border);border-left:6px solid var(--st);border-radius:16px;
+  padding:16px;margin-bottom:16px;line-height:1.6;
+  opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .55s cubic-bezier(.22,.61,.36,1);
+}
+.review-item.in{opacity:1;transform:none}
+.rv-benar{--st:var(--ok)}.rv-salah{--st:var(--bad)}.rv-timeout{--st:var(--warn)}
+.rv-q{font-weight:bold;margin-bottom:8px}
+.rv-status{display:inline-block;margin:8px 0 2px;padding:3px 12px;border-radius:999px;font-size:.78rem;font-weight:bold;letter-spacing:.04em;background:var(--st);color:var(--panel)}
+.rv-exp{margin-top:10px;padding:12px;background:var(--hover);border-left:4px solid var(--accent);border-radius:10px;text-align:justify;font-family:"Amiri",serif;line-height:1.7}
+#autoPill{
+  position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));z-index:4;max-width:calc(100% - 28px);
+  padding:8px 16px;border-radius:999px;border:1px solid var(--border);background:var(--panel);color:var(--text);
+  font-family:inherit;font-size:.82rem;text-align:center;box-shadow:0 4px 14px var(--shadow);cursor:pointer;
+  opacity:0;transform:translate(-50%,16px);pointer-events:none;transition:opacity .35s ease,transform .35s ease;
+}
+#autoPill.show{opacity:.96;transform:translate(-50%,0);pointer-events:auto}
+#autoPill.paused{border-color:var(--accent)}
+
+/* ===== RINGKASAN AKHIR ===== */
+.ring{position:relative}
+.ring-wrap::before{content:"";position:absolute;inset:-22px;border-radius:50%;background:radial-gradient(circle,var(--ringc,#22c55e),transparent 65%);opacity:0;pointer-events:none}
+#finalBox.show h3{animation:dropIn .5s cubic-bezier(.22,.61,.36,1) backwards}
+#finalBox.show .ring-wrap{animation:ringIn .8s .1s cubic-bezier(.2,.8,.25,1.2) backwards}
+#finalBox.show .ring-wrap::before{animation:haloIn 1s 1.4s ease-out forwards,haloBreathe 3.5s 2.4s ease-in-out infinite}
+#finalBox.show .stat{animation:statIn .5s cubic-bezier(.2,.8,.25,1.15) backwards}
+#finalBox.show .stat:nth-child(1){animation-delay:.55s}
+#finalBox.show .stat:nth-child(2){animation-delay:.65s}
+#finalBox.show .stat:nth-child(3){animation-delay:.75s}
+#finalBox.show .stat:nth-child(4){animation-delay:.85s}
+#finalBox.show .final-message{animation:fadeUp .6s 1.2s ease backwards}
+#finalBox.show .final-actions button{animation:statIn .5s cubic-bezier(.2,.8,.25,1.15) backwards}
+#finalBox.show .final-actions button:nth-child(1){animation-delay:1.4s}
+#finalBox.show .final-actions button:nth-child(2){animation-delay:1.48s}
+#finalBox.show .final-actions button:nth-child(3){animation-delay:1.56s}
+#finalBox.show .final-actions button:nth-child(4){animation-delay:1.64s}
+@keyframes ringIn{from{opacity:0;transform:scale(.7) rotate(-25deg)}}
+@keyframes statIn{from{opacity:0;transform:translateY(16px) scale(.95)}}
+@keyframes haloIn{to{opacity:.28}}
+@keyframes haloBreathe{0%,100%{opacity:.28}50%{opacity:.1}}
+
 @media(hover:none){.answer-buttons button:hover:not(:disabled){transform:none}}
 @media(max-width:560px){
   .quiz-box{margin:8px;padding:16px;border-radius:18px}
@@ -637,39 +683,110 @@ function showReview(){
   overlay.id="reviewOverlay";
   overlay.style.cssText=`position:fixed;left:0;right:0;bottom:0;top:calc(52px + env(safe-area-inset-top));background:var(--overlay);overflow-y:auto;z-index:9999;padding:14px 14px calc(24px + env(safe-area-inset-bottom));color:var(--text);`;
 
-  const nSalah=reviewLog.filter(r=>r.status==="salah").length;
-  const nTimeout=reviewLog.filter(r=>r.status==="timeout").length;
+  const n={benar:0,salah:0,timeout:0};
+  reviewLog.forEach(r=>n[r.status]++);
+  const label={benar:"BENAR",salah:"SALAH",timeout:"WAKTU HABIS"};
 
-  let html=`
-    <div style="max-width:720px;margin:auto">
-      <h2 style="text-align:center;margin-bottom:12px">Ulasan Jawaban</h2>
-      <div class="review-tabs">
-        <button class="rtab active" data-filter="all">Semua (${reviewLog.length})</button>
-        <button class="rtab" data-filter="salah">Salah (${nSalah})</button>
-        <button class="rtab" data-filter="timeout">Waktu habis (${nTimeout})</button>
-      </div>
-      <div id="reviewEmpty" class="hidden" style="text-align:center;color:var(--muted);padding:24px">Tidak ada soal pada kategori ini.</div>
-  `;
-
+  let html=`<div class="rv-wrap">
+    <h2 class="rv-title">Ulasan Jawaban</h2>
+    <div class="review-tabs">
+      <button class="rtab active" data-filter="all">Semua (${reviewLog.length})</button>
+      <button class="rtab" data-filter="benar">Benar (${n.benar})</button>
+      <button class="rtab" data-filter="salah">Salah (${n.salah})</button>
+      <button class="rtab" data-filter="timeout">Waktu habis (${n.timeout})</button>
+    </div>
+    <div id="reviewEmpty" class="hidden">Tidak ada soal pada kategori ini.</div>`;
   reviewLog.forEach((r,i)=>{
-    const color=r.status==="benar"?"var(--ok)":r.status==="timeout"?"var(--warn)":"var(--bad)";
-    html+=`
-      <div class="review-item" data-status="${r.status}" style="background:var(--panel);border:1px solid var(--border);border-left:6px solid ${color};border-radius:16px;padding:16px;margin-bottom:16px">
-        <div style="font-weight:bold;margin-bottom:8px">${i+1}. ${r.soal}</div>
-        <div>Jawaban kamu: <b>${r.jawabanUser}</b></div>
-        <div>Jawaban benar: <b>${r.jawabanBenar}</b></div>
-        <div style="margin:6px 0;color:${color}">Status: ${r.status.toUpperCase()}</div>
-        <div style="margin-top:10px;padding:12px;background:var(--panel);border-left:4px solid var(--accent);border-radius:10px;text-align:justify">${r.penjelasan}</div>
-      </div>
-    `;
+    html+=`<div class="review-item rv-${r.status}" data-status="${r.status}">
+      <div class="rv-q">${i+1}. ${r.soal}</div>
+      <div>Jawaban kamu: <b>${r.jawabanUser}</b></div>
+      <div>Jawaban benar: <b>${r.jawabanBenar}</b></div>
+      <div class="rv-status">${label[r.status]}</div>
+      <div class="rv-exp">${r.penjelasan}</div>
+    </div>`;
   });
-
-  html+=`<button id="closeReview">Tutup Review</button></div>`;
+  html+=`<button id="closeReview">Tutup Review</button></div><button id="autoPill" type="button"></button>`;
 
   overlay.innerHTML=html;
   document.body.appendChild(overlay);
-  const items=overlay.querySelectorAll(".review-item");
+  const items=[...overlay.querySelectorAll(".review-item")];
+  const pill=overlay.querySelector("#autoPill");
 
+  /* --- kemunculan kartu saat masuk layar (ringan: hanya opacity & transform) --- */
+  let firstBatch=true;
+  const io="IntersectionObserver" in window?new IntersectionObserver(es=>{
+    let k=0;
+    es.forEach(e=>{
+      if(!e.isIntersecting)return;
+      const el=e.target;
+      el.style.transitionDelay=((firstBatch?300:0)+Math.min(k++,5)*80)+"ms";
+      el.classList.add("in");
+      io.unobserve(el);
+    });
+    firstBatch=false;
+  },{root:overlay,rootMargin:"0px 0px -6% 0px"}):null;
+  function observeAll(){
+    items.forEach(it=>{
+      it.classList.remove("in");
+      it.style.transitionDelay="0ms";
+      if(!io){it.classList.add("in");return}
+      io.unobserve(it);
+      if(it.style.display!=="none")io.observe(it);
+    });
+  }
+
+  /* --- gulir otomatis --- */
+  const SPEED=30;          /* piksel per detik */
+  const IDLE_MS=30000;     /* lanjut lagi setelah 30 detik tanpa sentuhan */
+  let mode="wait",raf=0,last=0,pos=0,idleT=null,wrapT=null,pillT=null,resumeAt=0,alive=true;
+
+  function canScroll(){return overlay.scrollHeight-overlay.clientHeight>4}
+  function setPill(){
+    if(mode==="paused"){
+      const sec=Math.max(0,Math.ceil((resumeAt-Date.now())/1000));
+      pill.textContent=`⏸ Dijeda · lanjut otomatis dalam ${sec} dtk · ketuk untuk lanjut`;
+    }else{
+      pill.textContent="⏬ Gulir otomatis · sentuh layar untuk berhenti";
+    }
+  }
+  function loop(t){
+    if(!alive||mode!=="run")return;
+    const dt=last?Math.min(t-last,100):0;last=t;
+    if(!document.hidden){pos+=SPEED*dt/1000;overlay.scrollTop=pos}
+    if(pos>=overlay.scrollHeight-overlay.clientHeight-1){toTop();return}
+    raf=requestAnimationFrame(loop);
+  }
+  function run(){
+    if(!alive)return;
+    clearTimeout(idleT);clearTimeout(wrapT);clearInterval(pillT);cancelAnimationFrame(raf);
+    if(!canScroll()){mode="wait";pill.classList.remove("show");return}
+    mode="run";last=0;pos=overlay.scrollTop;
+    pill.classList.remove("paused");pill.classList.add("show");setPill();
+    raf=requestAnimationFrame(loop);
+  }
+  function toTop(){
+    mode="wrap";
+    wrapT=setTimeout(()=>{
+      overlay.scrollTo({top:0,behavior:"smooth"});
+      wrapT=setTimeout(()=>{if(mode==="wrap")run()},2200);
+    },2500);
+  }
+  function pause(){
+    if(!alive)return;
+    cancelAnimationFrame(raf);clearTimeout(wrapT);clearTimeout(idleT);clearInterval(pillT);
+    mode="paused";resumeAt=Date.now()+IDLE_MS;
+    if(canScroll()){pill.classList.add("show","paused");setPill();pillT=setInterval(setPill,1000)}
+    idleT=setTimeout(run,IDLE_MS);
+  }
+  function onUser(e){if(e.target.closest&&e.target.closest("#autoPill"))return;pause()}
+  overlay.addEventListener("pointerdown",onUser);
+  overlay.addEventListener("touchstart",onUser,{passive:true});
+  overlay.addEventListener("wheel",onUser,{passive:true});
+  const onKey=()=>pause();
+  document.addEventListener("keydown",onKey);
+  pill.addEventListener("click",()=>{mode==="paused"?run():pause()});
+
+  /* --- filter --- */
   overlay.querySelectorAll(".rtab").forEach(tab=>{
     tab.addEventListener("click",()=>{
       overlay.querySelectorAll(".rtab").forEach(t=>t.classList.toggle("active",t===tab));
@@ -682,17 +799,24 @@ function showReview(){
       });
       overlay.querySelector("#reviewEmpty").classList.toggle("hidden",shown>0);
       overlay.scrollTo({top:0});
+      firstBatch=true;
+      observeAll();
     });
   });
 
   requestAnimationFrame(()=>overlay.classList.add("show"));
+  overlay.scrollTo({top:0});
+  observeAll();
+  idleT=setTimeout(run,3000); /* mulai gulir otomatis setelah 3 detik */
 
   document.getElementById("closeReview").onclick=()=>{
+    alive=false;
+    cancelAnimationFrame(raf);clearTimeout(idleT);clearTimeout(wrapT);clearInterval(pillT);
+    document.removeEventListener("keydown",onKey);
+    if(io)io.disconnect();
     overlay.classList.remove("show");
     setTimeout(()=>{overlay.remove();showGlobalSummary()},300);
   };
-
-  overlay.scrollTo({top:0});
 }
 
 /* ===== HITUNG MUNDUR: mengikuti posisi suara hitunmulai.mp3 ===== */
@@ -754,25 +878,31 @@ function stopAllSounds(){
   [DipikirSound,alarmSound,correctSound,wrongSound,countSound].forEach(a=>{a.pause();a.currentTime=0});
 }
 
-function animateRing(sc,pct){
+function animateRing(sc,pct,cor,wr){
   const C=2*Math.PI*52;
   const box=document.getElementById("finalBox");
   const fg=document.getElementById("ringFg");
   const num=document.getElementById("finalScore");
+  const elC=document.getElementById("finalCorrect"),elW=document.getElementById("finalWrong"),elP=document.getElementById("finalPercent");
   const color=pct>=85?"#22c55e":pct>=60?"#eab308":"#ef4444";
 
   box.style.setProperty("--ringc",color);
   fg.style.strokeDasharray=C;
   fg.style.strokeDashoffset=C;
-  setTimeout(()=>{fg.style.strokeDashoffset=C*(1-Math.min(sc,100)/100)},250);
-
-  const dur=1200,t0=performance.now();
-  (function tick(now){
-    const p=Math.min((now-t0)/dur,1);
-    const e=1-Math.pow(1-p,3);
-    num.textContent=Math.round(sc*e);
-    if(p<1)requestAnimationFrame(tick);
-  })(t0);
+  num.textContent=elC.textContent=elW.textContent=elP.textContent="0";
+  setTimeout(()=>{
+    fg.style.strokeDashoffset=C*(1-Math.min(sc,100)/100);
+    const dur=1200,t0=performance.now();
+    (function tick(now){
+      const p=Math.min((now-t0)/dur,1);
+      const e=1-Math.pow(1-p,3);
+      num.textContent=Math.round(sc*e);
+      elC.textContent=Math.round(cor*e);
+      elW.textContent=Math.round(wr*e);
+      elP.textContent=Math.round(pct*e);
+      if(p<1)requestAnimationFrame(tick);
+    })(t0);
+  },300);
 }
 
 function showGlobalSummary(){
@@ -782,9 +912,7 @@ function showGlobalSummary(){
   const seconds=quizDuration%60;
   const formattedTime=minutes+":"+(seconds<10?"0":"")+seconds;
 
-  document.getElementById("finalCorrect").textContent=correct;
-  document.getElementById("finalWrong").textContent=wrongCount;
-  document.getElementById("finalPercent").textContent=percent;
+  document.getElementById("finalPercent").textContent=percent; /* dipakai gambar share */
   document.getElementById("finalTime").textContent=formattedTime;
   document.getElementById("finalMessage").textContent=getFinalMessage(percent);
 
@@ -792,11 +920,11 @@ function showGlobalSummary(){
   box.classList.remove("hidden");
   requestAnimationFrame(()=>box.classList.add("show"));
 
-  animateRing(score,percent);
+  animateRing(score,percent,correct,wrongCount);
   prepareShare(); /* gambar dibuat setelah animasi selesai agar tidak patah-patah */
 
   box.scrollIntoView({block:"center"});
-  if(percent>=75)setTimeout(confetti,500);
+  if(percent>=75)setTimeout(confetti,1500);
 }
 
 /* ===== TOMBOL AKHIR ===== */
