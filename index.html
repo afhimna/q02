@@ -260,23 +260,57 @@ body{
 #autoPill.show{opacity:.96;transform:translate(-50%,0);pointer-events:auto}
 #autoPill.paused{border-color:var(--accent)}
 
-/* ===== RINGKASAN AKHIR ===== */
+/* ===== RINGKASAN AKHIR (elegan) ===== */
+#finalBox{position:relative;overflow:hidden;margin-top:0;padding:32px 22px 22px;border-radius:22px}
+#finalBox::before{content:"";position:absolute;inset:7px;border:1px solid var(--border2);border-radius:16px;pointer-events:none;z-index:0}
+#finalBox::after{content:"";position:absolute;top:-130px;left:50%;width:360px;height:260px;transform:translateX(-50%);background:radial-gradient(ellipse,var(--ringc,var(--accent)),transparent 70%);opacity:.14;pointer-events:none;z-index:0}
+#finalBox>*{position:relative;z-index:1}
+.fb-head{text-align:center}
+.fb-kicker{display:block;font-family:"Playfair Display",serif;font-style:italic;font-size:.92rem;color:var(--muted)}
+#finalBox h3{margin:2px 0 0;font-family:"Playfair Display",serif;font-weight:600;font-size:1.75rem;letter-spacing:.02em}
+.fb-orn{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px auto 0;color:var(--accent);font-size:.8rem}
+.fb-orn span{height:1px;width:60px;background:linear-gradient(90deg,transparent,var(--accent))}
+.fb-orn span:last-child{background:linear-gradient(270deg,transparent,var(--accent))}
+.ring-wrap{width:180px;height:180px;margin:18px auto 6px}
 .ring{position:relative}
+.ring-bg{stroke-width:5}
+.ring-fg{stroke-width:6}
 .ring-wrap::before{content:"";position:absolute;inset:-22px;border-radius:50%;background:radial-gradient(circle,var(--ringc,#22c55e),transparent 65%);opacity:0;pointer-events:none}
-#finalBox.show h3{animation:dropIn .5s cubic-bezier(.22,.61,.36,1) backwards}
-#finalBox.show .ring-wrap{animation:ringIn .8s .1s cubic-bezier(.2,.8,.25,1.2) backwards}
-#finalBox.show .ring-wrap::before{animation:haloIn 1s 1.4s ease-out forwards,haloBreathe 3.5s 2.4s ease-in-out infinite}
+#finalScore{font-family:"Playfair Display",serif;font-weight:700;font-size:3.3rem}
+.ring-center small{font-family:"Playfair Display",serif;font-style:italic}
+.fb-grade{text-align:center;font-family:"Playfair Display",serif;font-style:italic;font-size:1.3rem;color:var(--ringc,var(--accent));margin:4px 0 20px}
+.final-stats{grid-template-columns:repeat(4,1fr);gap:0;padding:14px 0;border-top:1px solid var(--border2);border-bottom:1px solid var(--border2)}
+.stat{background:none;border:none;border-radius:0;padding:2px 4px}
+.stat+.stat{border-left:1px solid var(--border2)}
+.stat b{font-family:"Playfair Display",serif;font-size:1.5rem}
+.stat span{font-size:.74rem}
+.final-message{border:none;background:none;text-align:center;font-family:"Amiri",serif;font-style:normal;font-size:1.12rem;line-height:1.7;padding:18px 6px 2px;margin-top:0}
+.final-message::before{content:"“"}
+.final-message::after{content:"”"}
+.final-actions{margin-top:18px;gap:10px}
+.final-actions .fa-primary{padding:15px;font-size:1.05rem}
+.final-actions .fa-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.final-actions .fa-row button{background:transparent;border:1px solid var(--border);color:var(--text);box-shadow:none;font-size:.92rem;padding:12px 8px}
+.final-actions .fa-link{background:none;box-shadow:none;color:var(--muted);font-weight:500;padding:8px;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:380px){.stat b{font-size:1.2rem}.stat span{font-size:.68rem}}
+
+/* urutan kemunculan */
+#finalBox.show .fb-head{animation:dropIn .6s cubic-bezier(.22,.61,.36,1) backwards}
+#finalBox.show .fb-orn span{animation:lineGrow .9s .3s cubic-bezier(.22,.61,.36,1) backwards}
+#finalBox.show .ring-wrap{animation:ringIn .8s .2s cubic-bezier(.2,.8,.25,1.2) backwards}
+#finalBox.show .ring-wrap::before{animation:haloIn 1s 1.5s ease-out forwards,haloBreathe 3.5s 2.5s ease-in-out infinite}
+#finalBox.show .fb-grade{animation:fadeUp .6s 1.5s ease backwards}
 #finalBox.show .stat{animation:statIn .5s cubic-bezier(.2,.8,.25,1.15) backwards}
-#finalBox.show .stat:nth-child(1){animation-delay:.55s}
-#finalBox.show .stat:nth-child(2){animation-delay:.65s}
-#finalBox.show .stat:nth-child(3){animation-delay:.75s}
-#finalBox.show .stat:nth-child(4){animation-delay:.85s}
-#finalBox.show .final-message{animation:fadeUp .6s 1.2s ease backwards}
-#finalBox.show .final-actions button{animation:statIn .5s cubic-bezier(.2,.8,.25,1.15) backwards}
-#finalBox.show .final-actions button:nth-child(1){animation-delay:1.4s}
-#finalBox.show .final-actions button:nth-child(2){animation-delay:1.48s}
-#finalBox.show .final-actions button:nth-child(3){animation-delay:1.56s}
-#finalBox.show .final-actions button:nth-child(4){animation-delay:1.64s}
+#finalBox.show .stat:nth-child(1){animation-delay:.6s}
+#finalBox.show .stat:nth-child(2){animation-delay:.7s}
+#finalBox.show .stat:nth-child(3){animation-delay:.8s}
+#finalBox.show .stat:nth-child(4){animation-delay:.9s}
+#finalBox.show .final-message{animation:fadeUp .7s 1.7s ease backwards}
+#finalBox.show .final-actions>*{animation:statIn .5s cubic-bezier(.2,.8,.25,1.15) backwards}
+#finalBox.show .final-actions>:nth-child(1){animation-delay:1.9s}
+#finalBox.show .final-actions>:nth-child(2){animation-delay:2s}
+#finalBox.show .final-actions>:nth-child(3){animation-delay:2.1s}
+@keyframes lineGrow{from{width:0}}
 @keyframes ringIn{from{opacity:0;transform:scale(.7) rotate(-25deg)}}
 @keyframes statIn{from{opacity:0;transform:translateY(16px) scale(.95)}}
 @keyframes haloIn{to{opacity:.28}}
@@ -346,29 +380,36 @@ body{
 </div>
 
 <div id="finalBox" class="hidden">
-  <h3>📊 Ringkasan Akhir</h3>
+  <div class="fb-head">
+    <span class="fb-kicker">Kuis AFHIMNA</span>
+    <h3>Hasil Akhir</h3>
+    <div class="fb-orn"><span></span>✦<span></span></div>
+  </div>
 
   <div class="ring-wrap">
     <svg class="ring" viewBox="0 0 120 120">
       <circle class="ring-bg" cx="60" cy="60" r="52"/>
       <circle class="ring-fg" id="ringFg" cx="60" cy="60" r="52" transform="rotate(-90 60 60)"/>
     </svg>
-    <div class="ring-center"><b id="finalScore">0</b><small>/ 100</small></div>
+    <div class="ring-center"><b id="finalScore">0</b><small>dari 100</small></div>
   </div>
+  <div id="finalGrade" class="fb-grade"></div>
 
   <div class="final-stats">
     <div class="stat s-ok"><b id="finalCorrect">0</b><span>Benar</span></div>
     <div class="stat s-bad"><b id="finalWrong">0</b><span>Salah</span></div>
     <div class="stat"><b><span id="finalPercent">0</span>%</b><span>Persentase</span></div>
-    <div class="stat"><b id="finalTime">0:00</b><span>Waktu penyelesaian</span></div>
+    <div class="stat"><b id="finalTime">0:00</b><span>Durasi</span></div>
   </div>
 
   <div id="finalMessage" class="final-message"></div>
   <div class="final-actions">
-    <button id="retryBtn">Ulangi Kuis</button>
-    <button id="explainBtn">Penjelasan Tambahan</button>
-    <button id="shareBtn">Share nilai</button>
-    <button id="HomeBtn">Halaman utama</button>
+    <button id="retryBtn" class="fa-primary">Ulangi Kuis</button>
+    <div class="fa-row">
+      <button id="explainBtn">Penjelasan Tambahan</button>
+      <button id="shareBtn">Bagikan Nilai</button>
+    </div>
+    <button id="HomeBtn" class="fa-link">Kembali ke halaman utama</button>
   </div>
 </div>
 </div>
@@ -915,6 +956,7 @@ function showGlobalSummary(){
   document.getElementById("finalPercent").textContent=percent; /* dipakai gambar share */
   document.getElementById("finalTime").textContent=formattedTime;
   document.getElementById("finalMessage").textContent=getFinalMessage(percent);
+  document.getElementById("finalGrade").textContent=percent>=85?"Excellent":percent>=60?"Good job":"Keep learning";
 
   const box=document.getElementById("finalBox");
   box.classList.remove("hidden");
